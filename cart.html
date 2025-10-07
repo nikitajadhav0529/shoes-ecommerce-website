@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EliteSoles - Cart</title>
+    <link rel="stylesheet" href="assets/css/cart.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+    <header>
+        <div class="logo">EliteSoles</div>
+        <nav class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="collection.html"><i class="fa-solid fa-shop"></i> Collection</a>
+            <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart <span id="cart-count">0</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Your Cart</h2>
+        <div id="cart-items"></div>
+        <h3>Total: ₹<span id="total">0</span></h3>
+        <div class="cart-buttons">
+            <button onclick="clearCart()">Clear Cart</button>
+            <button onclick="checkout()">Checkout</button>
+        </div>
+    </main>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Enter Your Details</h2>
+            <form id="checkout-form" onsubmit="submitOrder(event)">
+                <h3>Personal Information</h3>
+                <input type="text" placeholder="First Name" required />
+                <input type="text" placeholder="Last Name" required />
+                <input type="email" placeholder="Email Address" required />
+                <input type="tel" placeholder="Phone Number" required />
+
+                <h3>Shipping Address</h3>
+                <input type="text" placeholder="Address Line 1" required />
+                <input type="text" placeholder="Address Line 2 (Optional)" />
+                <input type="text" placeholder="City/District" required />
+                <input type="text" placeholder="State/Province/Region" required />
+                <input type="text" placeholder="Postal/ZIP Code" required />
+
+                <h3>Payment Method</h3>
+                <label><input type="radio" name="payment" value="COD" required /> Cash on Delivery</label>
+
+                <button type="submit">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/cart.js"></script>
+</body>
+
+</html>

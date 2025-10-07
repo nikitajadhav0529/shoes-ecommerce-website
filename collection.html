@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EliteSoles - View Products</title>
+    <link rel="stylesheet" href="assets/css/collection.css" />
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+    <header>
+        <div class="logo">EliteSoles</div>
+        <nav class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="collection.html"><i class="fa-solid fa-shop"></i> Collection</a>
+            <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart <span id="cart-count">0</span></a>
+        </nav>
+    </header>
+
+    <!-- Category Filter -->
+    <section class="category-filter">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="running">Running Shoes</button>
+        <button class="filter-btn" data-category="casual">Casual Sneakers</button>
+    </section>
+
+    <main class="product-container">
+        <!-- Sample Products -->
+        <div class="product running">
+            <img src="assets/images/sports3" alt="Shoe 1" />
+            <h2>Running Shoes</h2>
+            <p>₹4,999</p>
+            <button onclick="addToCart('Running Shoes', 4999, 'assets/images/sports3')">Add to Cart</button>
+        </div>
+
+        <div class="product casual">
+            <img src="assets/images/shoe2.jpg" alt="Shoe 2" />
+            <h2>Casual Sneakers</h2>
+            <p>₹4,499</p>
+            <button onclick="addToCart('Casual Sneakers', 4499, 'assets/images/shoe2.jpg')">Add to Cart</button>
+        </div>
+
+        <div class="product running">
+            <img src="assets/images/sports2" alt="Shoe 3" />
+            <h2>Running Shoes</h2>
+            <p>₹2,499</p>
+            <button onclick="addToCart('Running Shoes', 2499, 'assets/images/sports2')">Add to Cart</button>
+        </div>
+
+        <div class="product casual">
+            <img src="assets/images/cs1" alt="Shoe 4" />
+            <h2>Casual Sneakers</h2>
+            <p>₹4,499</p>
+            <button onclick="addToCart('Casual Sneakers', 4499, 'assets/images/cs1')">Add to Cart</button>
+        </div>
+
+        <div class="product running">
+            <img src="assets/images/sports4" alt="Shoe 5" />
+            <h2>Running Shoes</h2>
+            <p>₹4,999</p>
+            <button onclick="addToCart('Running Shoes', 4999, 'assets/images/sports4')">Add to Cart</button>
+        </div>
+
+        <div class="product casual">
+            <img src="assets/images/cs2" alt="Shoe 6" />
+            <h2>Casual Sneakers</h2>
+            <p>₹4,499</p>
+            <button onclick="addToCart('Casual Sneakers', 4499, 'assets/images/cs2')">Add to Cart</button>
+        </div>
+
+        <div class="product running">
+            <img src="assets/images/sports5" alt="Shoe 7" />
+            <h2>Running Shoes</h2>
+            <p>₹2,499</p>
+            <button onclick="addToCart('Running Shoes', 2499, 'assets/images/sports5')">Add to Cart</button>
+        </div>
+
+        <div class="product casual">
+            <img src="assets/images/cs3" alt="Shoe 8" />
+            <h2>Casual Sneakers</h2>
+            <p>₹4,499</p>
+            <button onclick="addToCart('Casual Sneakers', 4499, 'assets/images/cs3')">Add to Cart</button>
+        </div>
+
+        <div class="product running">
+            <img src="assets/images/sports6" alt="Shoe 9" />
+            <h2>Running Shoes</h2>
+            <p>₹4,999</p>
+            <button onclick="addToCart('Running Shoes', 4999, 'assets/images/sports6')">Add to Cart</button>
+        </div>
+
+        <div class="product casual">
+            <img src="assets/images/cs4" alt="Shoe 10" />
+            <h2>Casual Sneakers</h2>
+            <p>₹4,499</p>
+            <button onclick="addToCart('Casual Sneakers', 4499, 'assets/images/cs4')">Add to Cart</button>
+        </div>
+
+        <div class="product running">
+            <img src="assets/images/sports7" alt="Shoe 11" />
+            <h2>Running Shoes</h2>
+            <p>₹2,499</p>
+            <button onclick="addToCart('Running Shoes', 2499, 'assets/images/sports7')">Add to Cart</button>
+        </div>
+
+        <div class="product casual">
+            <img src="assets/images/cs5" alt="Shoe 12" />
+            <h2>Casual Sneakers</h2>
+            <p>₹4,499</p>
+            <button onclick="addToCart('Casual Sneakers', 4499, 'assets/images/cs5')">Add to Cart</button>
+        </div>
+
+        <div class="product running">
+            <img src="assets/images/sports8" alt="Shoe 13" />
+            <h2>Running Shoes</h2>
+            <p>₹4,999</p>
+            <button onclick="addToCart('Running Shoes', 4999, 'assets/images/sports8')">Add to Cart</button>
+        </div>
+
+        <div class="product casual">
+            <img src="assets/images/cs6" alt="Shoe 14" />
+            <h2>Casual Sneakers</h2>
+            <p>₹4,499</p>
+            <button onclick="addToCart('Casual Sneakers', 4499, 'assets/images/cs6')">Add to Cart</button>
+        </div>
+
+        <div class="product running">
+            <img src="assets/images/sports9" alt="Shoe 15" />
+            <h2>Running Shoes</h2>
+            <p>₹2,499</p>
+            <button onclick="addToCart('Running Shoes', 2499, 'assets/images/sports9')">Add to Cart</button>
+        </div>
+
+        <div class="product casual">
+            <img src="assets/images/cs7" alt="Shoe 16" />
+            <h2>Casual Sneakers</h2>
+            <p>₹4,499</p>
+            <button onclick="addToCart('Casual Sneakers', 4499, 'assets/images/cs7')">Add to Cart</button>
+        </div>
+
+        <!-- Add more products similarly -->
+    </main>
+
+    <script src="assets/js/collection.js"></script>
+</body>
+
+</html>

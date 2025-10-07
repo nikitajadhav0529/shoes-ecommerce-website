@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EliteSoles - Admin Panel</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f0f0;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #09122C;
+    }
+    .order {
+      background: white;
+      margin: 15px auto;
+      max-width: 800px;
+      padding: 15px 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 5px;
+    }
+    .order-section {
+      margin-bottom: 10px;
+    }
+    .order-section h3 {
+      margin-bottom: 5px;
+      color: #6DE1D2;
+    }
+    .items-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .items-list li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .items-list img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 5px;
+      margin-right: 15px;
+    }
+    .no-orders {
+      text-align: center;
+      margin-top: 50px;
+      font-size: 1.2rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>EliteSoles Admin Panel - Orders</h1>
+  <div id="orders-container"></div>
+
+  <script>
+    function loadOrders() {
+      const ordersContainer = document.getElementById('orders-container');
+      ordersContainer.innerHTML = '';
+
+      // Get all keys from localStorage that start with "order_"
+      const ordersKeys = Object.keys(localStorage).filter(key => key.startsWith('order_'));
+      if (ordersKeys.length === 0) {
+        ordersContainer.innerHTML = '<p class="no-orders">No orders found.</p>';
+        return;
+      }
+
+      // Sort keys by order date descending (newest first)
+      ordersKeys.sort((a,b) => {
+        const orderA = JSON.parse(localStorage.getItem(a));
+        const orderB = JSON.parse(localStorage.getItem(b));
+        return new Date(orderB.orderDate) - new Date(orderA.orderDate);
+      });
+
+      ordersKeys.forEach(key => {
+        const order = JSON.parse(localStorage.getItem(key));
+
+        const orderDiv = document.createElement('div');
+        orderDiv.className = 'order';
+
+        orderDiv.innerHTML = `
+          <div class="order-header">
+            <strong>Order Date:</strong> ${new Date(order.orderDate).toLocaleString()}
+            <strong>Total: ₹${order.total}</strong>
+          </div>
+
+          <div class="order-section">
+            <h3>Personal Information</h3>
+            <p>${order.personalInfo.firstName} ${order.personalInfo.lastName}</p>
+            <p>Email: ${order.personalInfo.email}</p>
+            <p>Phone: ${order.personalInfo.phone}</p>
+          </div>
+
+          <div class="order-section">
+            <h3>Shipping Address</h3>
+            <p>${order.shippingAddress.address1}</p>
+            ${order.shippingAddress.address2 ? `<p>${order.shippingAddress.address2}</p>` : ''}
+            <p>${order.shippingAddress.city}, ${order.shippingAddress.state} - ${order.shippingAddress.postalCode}</p>
+          </div>
+
+          <div class="order-section">
+            <h3>Payment Method</h3>
+            <p>${order.paymentInfo.method}</p>
+          </div>
+
+          <div class="order-section">
+            <h3>Ordered Items</h3>
+            <ul class="items-list">
+              ${order.items.map(item => `
+                <li>
+                  <img src="${item.image}" alt="${item.name}" />
+                  <span>${item.name} - ₹${item.price.toFixed(2)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+
+        ordersContainer.appendChild(orderDiv);
+      });
+    }
+
+    // Load orders on page load
+    window.onload = loadOrders;
+  </script>
+</body>
+</html>
